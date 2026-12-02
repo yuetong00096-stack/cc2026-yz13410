@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="sketch.js"></script>
+  <title>Unequal Gardens</title> <!--Update your title here-->
+  <!--Add style to your code here-->
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 2em;
+      /*padding: 1em;*/
+      color: #2d7838;
+      background-color: #e7ecce;
+    }
+
+    a {
+      color: rgb(50, 110, 35);
+    }
+
+    a:hover {
+      text-decoration: dashed;
+    }
+
+    h1 {font-size: 32px;
+      color: rgb(237, 80, 146);
+
+      /* Insert your own style here */
+    }
+
+    h2 { color: rgb(192, 108, 151);
+
+      /* Insert your own style here */
+    }
+    
+  </style>
+</head>
+<body>
+    <h1>Unequal Gardens</h1>
+    <h2>Design</h2>
+    <p>I made five pieces of land the same size. Each one represents 20% of the U.S. population. The groups are ordered from the lowest to the highest income. The gardens have 2, 4, 6, 9, and 19 flowers. More flowers show a larger share of income. I chose a dark purple background so the lighter land and flowers stand out. The flowers have different colors and sizes. Some lean or overlap, like flowers growing together. Each garden has its exact income percentage below it. Refreshing the page changes the flowers' positions and colors, but the data stays the same.</p>
+    <img src="1.jpg" width="450" alt="Sketch for Unequal Gardens">
+
+    <h2>What I Want to Show</h2>
+    <p>The question behind my work is whether groups of the same size receive the same share of income. The land is equal in size, but the number of flowers is very different. In 2024, the lowest 20% of the U.S. population had 5.1% of total income, while the highest 20% had 47.1%. I wanted to make this difference easier to see. It reminds me of the saying that the rich get richer and the poor get poorer. This data is from one year, so my sketch shows an uneven distribution. It does not show how income changed over time.</p>
+
+    <h2>How I Made It</h2>
+    <p>I used the Week 12 class template to load my CSV file. The template already included async setup, await loadTable(), getColumn(), and map(Number). They helped me read the group names and turn the income shares and flower counts into numbers I could use. Then I made five gardens, one for each group. I used the flower_count column to decide how many flowers to put in each garden. I stored the flowers in an array and used a Flower class to draw them. I chose each flower's position, size, and color with random(), so the gardens look a little different every time I refresh the page. I drew the stems before the flower heads so the stems stay behind the petals. For each flower head, I used polarEllipses() from p5.Polar to make five petals and added a circle in the middle. I also put the group name and income share under each garden.</p>
+
+    <h2>Sources and References</h2>
+    <p>The income data comes from five World Bank indicators for the U.S. in 2024. I put them into one CSV file and added the flower_count column. This column is my way of turning each income share into an approximate number of flowers. It is not part of the original World Bank data. I used p5.js and p5.Polar by Liz Peng, which I had used in an earlier assignment. I also looked back at our class material on loading external data. The image above is my own early drawing. The artwork itself does not use imported images or audio.</p>
+    <ul>
+      <li><a href="https://data.worldbank.org/indicator/SI.DST.FRST.20?locations=US" target="_blank">World Bank, lowest 20%</a></li>
+      <li><a href="https://data.worldbank.org/indicator/SI.DST.02ND.20?locations=US" target="_blank">World Bank, second 20%</a></li>
+      <li><a href="https://data.worldbank.org/indicator/SI.DST.03RD.20?locations=US" target="_blank">World Bank, middle 20%</a></li>
+      <li><a href="https://data.worldbank.org/indicator/SI.DST.04TH.20?locations=US" target="_blank">World Bank, fourth 20%</a></li>
+      <li><a href="https://data.worldbank.org/indicator/SI.DST.05TH.20?locations=US" target="_blank">World Bank, highest 20%</a></li>
+      <li><a href="https://github.com/liz-peng/p5.Polar" target="_blank">p5.Polar by Liz Peng</a></li>
+    </ul>
+</body>
+</html>
