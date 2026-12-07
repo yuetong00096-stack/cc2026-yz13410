@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Eyes Off Me - Description</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 2em;
+      /*padding: 1em;*/
+      color: #E8EDF8;
+      background-color: #000209;
+    }
+
+    a {
+      color: #A9CAFF;
+    }
+
+    a:hover {
+      text-decoration: dashed;
+    }
+
+    h1 {font-size: 32px;
+      color: #F1D684;
+      text-shadow: 2px 2px 4px #4D6A9E;
+
+      /* Insert your own style here */
+    }
+
+    h2 { color: #F1D684;
+
+      /* Insert your own style here */
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Eyes Off Me</h1>
+  <p><a href="index.html" target="_blank">Link to sketch</a></p>
+
+  <h2>About the Work</h2>
+  <p>I studied illustration before, so I wanted to bring my own drawings into a coding project. I drew three versions of a cat's eyes in Procreate: open, half closed, and closed. Against the black background, the eyes seem to stare at the person in front of the screen. When the camera sees no hand, the eyes stay open. When a hand appears in front of the camera, they become half closed. When a hand covers the lens, they close completely.</p>
+  <p>This work also made me think about the idea of the "society of the spectacle." Screens are around us all the time. We use them to look at the world, but they also shape what we notice. When I look at my screen, I sometimes feel that the camera might be looking back at me. A computer can even label what it sees, like the model in this piece. This makes me feel that I am not only watching. I am also being watched and judged. When I cover the camera and the cat closes its eyes, I feel like I can make it stop looking at me, at least for a moment.</p>
+
+  <img src="media/1.jpg" width="600" alt="cat eyes">
+
+  <h2>Training the Model</h2>
+  <p>I trained an image model in Teachable Machine with three classes: No Hand, Far, and Covered. I collected images with no hand in the frame, with a hand in front of the camera, and with a hand covering the lens. The model does not measure the hand's exact distance. It decides which class the camera image looks most like.</p>
+  <p>When I tested it, the model sometimes labeled a No Hand image as Far. I was confused by this. I thought the lighting, camera exposure, or background might affect the result, but I was not sure. I carried my computer around my home and collected more images in different places. I also asked a friend to help me test and train the model. I wanted it to see more than just my hand and one background. I think I collected around 1,000 images for each class. Even after that, I still worry that it might make mistakes with a different person or in a different room.</p>
+
+  <img src="media/2.png" width="600" alt="Teachable Machine training ">
+
+  <h2>How I Coded It</h2>
+  <p>I added p5.js and ml5.js to the webpage. In the sketch, I use p5.js to load my three drawings and open the webcam. I also draw a small camera preview in the lower left corner. This helps me see what the model is looking at while I test the work.</p>
+  <p>I use my Teachable Machine model link to load the image classifier. The ml5.js function classifyStart keeps checking the camera image. Each time the model gives a new result, gotResult updates the class label and confidence value. I use if/else to choose which drawing to show. No Hand shows open eyes, Far shows half closed eyes, and Covered shows closed eyes. I also show the label and confidence on the screen. The code adjusts the drawings to the canvas size so the eyes keep their original shape on different screens.</p>
+
+  <h2>References</h2>
+  <p>I trained and exported my model with Teachable Machine. For the code, I mainly followed the ml5.js Image + Teachable Machine reference and its official example. They showed me how to load the model, keep classifying the camera image, and receive the results. The IDM tutorial helped me understand the model link, labels, and confidence values. I also reviewed my class notes for images, video, and if/else statements.</p>
+
+  <h2>Resources</h2>
+  <ul>
+    <li><a href="https://teachablemachine.withgoogle.com/" target="_blank">Teachable Machine</a></li>
+    <li><a href="https://teachablemachine.withgoogle.com/models/fTnXaoLEW/" target="_blank">My Teachable Machine model</a></li>
+    <li><a href="https://docs.ml5js.org/#/reference/image-classifier-tm" target="_blank">ml5.js Image + Teachable Machine Reference</a></li>
+    <li><a href="https://github.com/ml5js/ml5-next-gen/blob/main/examples/imageClassifier-teachable-machine/sketch.js" target="_blank">ml5.js Official Example</a></li>
+    <li><a href="https://idmnyu.github.io/p5-fundamentals/ai/teachable-machine/" target="_blank">IDM: Teachable Machine</a></li>
+  </ul>
+</body>
+</html>
