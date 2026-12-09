@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Apple Picking | Final Proposal</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 2em;
+      /*padding: 1em;*/
+      color: #901414;
+      background-color: #c1daab;
+    }
+
+    a {
+      color: rgb(163, 70, 17);
+    }
+
+    a:hover {
+      text-decoration: dashed;
+    }
+
+    h1 {
+      /* Insert your own style here */
+    }
+
+    h2 {
+      /* Insert your own style here */
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Final Proposal: Apple Picking</h1>
+
+  <h2>The Work I Am Revisiting</h2>
+  <p>I want to continue working on Apple Picking, my Week 10 gesture control assignment. In the original sketch, HandPose tracks both hands. Moving my right hand creates apples, while my left hand moves a basket to collect them. I enjoyed seeing my classmates play with it, so I want to take the idea further.</p>
+  <p>After trying the sketch myself, I found that collecting apples with my right hand feels more natural. I also thought it was a shame that the apples simply disappeared when the basket caught them. I want the basket to fill up so players can see what they have picked. Later, I started thinking about how this open-ended interaction could become a short game with a goal and a sense of humor.</p>
+
+  <h2>What I Have Done So Far</h2>
+  <p>The original code can tell the left and right hands apart, read the positions of their index fingertips, create apples, and remove apples when the basket catches them. I made two paper sketches while developing that version. Since then, I have written down the changes I want to make and looked at references for a farmer's hat and mustache.</p>
+  <p>I have also drawn sketches for Versions 1.0 and 2.0. I have not coded either new version yet. I have a clearer idea of the game and its visual style now, but I still need to build and test the different parts to see what is possible.</p>
+  <figure>
+    <img src="media/1.jpg" width="500" alt="Two hand-drawn sketches for the original Apple Picking project, showing apples created with one hand and collected with a basket in the other hand.">
+    <figcaption>My sketches for the original Apple Picking project.</figcaption>
+  </figure>
+
+  <h2>Version 1.0: Expanding the Original Sketch</h2>
+  <p>Version 1.0 will start with my existing Apple Picking code. I want to switch the hands: the left hand will create apples, and the right hand will control the basket. Each apple that is collected will appear inside the basket. As the player keeps picking, the basket will look fuller. This is the feedback I most wanted to add to the original work.</p>
+  <p>I also want to try using ml5.js FaceMesh to track the player's face and place a farmer's hat and a small mustache on it. The player would then become an orchard owner in the camera image, rather than appearing only as a pair of hands. I hope the hat and mustache can follow the face, but I have not tested this yet.</p>
+  <p>Because I study illustration, I want to draw the hat, mustache, basket, and other images myself in Procreate. This could also include the new fruit, funny decorations, and certificate in Version 2.0. I would bring the drawings into the sketch as images. I want them to share a visual style and remain easy to see over the live camera image. If the main interactions work well, I may add a simple sound when an apple is collected.</p>
+  <p>I need to test whether FaceMesh and HandPose can use the same camera feed at the same time and whether the sketch runs smoothly with both models. If the face effects do not work reliably, I will adjust that part of the plan.</p>
+
+  <figure>
+    <img src="media/3.jpg" width="800" alt="My Version 1.0 sketch showing a farmer hat and mustache, apples appearing by the left hand, and a basket filling with apples by the right hand.">
+    <figcaption>My Version 1.0 sketch: switching the hands, adding a farmer hat and mustache, and filling the basket with apples.</figcaption>
+  </figure>
+
+  <h2>Version 2.0: A More Playful Harvest Game</h2>
+  <p>Version 2.0 is a direction I want to explore after the basic changes work. I imagine three stages: dress up as an orchard owner, play a harvest challenge, and receive a portrait and certificate. I want players to leave with more than a score. They would also get a slightly ridiculous picture of themselves from that round.</p>
+  <p>During the dress-up stage, players could put on the hat I plan to draw. A classmate also suggested letting them draw their own mustache instead of using only a ready-made one. I like that idea because every mustache would be different. Someone might draw a thin curled mustache, while someone else might make a huge, messy one. I do not yet know how to make a player's drawing stay in place as their face moves. This is a personal idea I want to test, not a confirmed feature.</p>
+  <p>In the harvest challenge, the left hand would create more than apples. Tomatoes, mushrooms, or a strange mystery fruit might also appear. At the start of each round, the screen would tell the player which item to collect. The right hand would move the basket and try to catch only that item. I am thinking of three 20-second rounds with a five-second break between rounds. During each break, the screen could show the score for that round and the next target, giving players a moment to understand what comes next.</p>
+  <p>Correct catches would add to the score and fill the basket. A wrong catch could add a funny decoration to the player's character or final certificate. For example, catching a mushroom by mistake might give the player a tiny mushroom hat. Catching a tomato might add an oversized tomato badge. I want to design several decorations so that mistakes can lead to funny surprises. Their exact appearance may change as I sketch them.</p>
+  <p>At the end, players would see their orchard owner portrait and a certificate showing how many correct items they collected. The certificate could also give them a playful title. Some ideas are Basket Intern, Fruit Detective, and Orchard Legend. Someone who catches many mushrooms by mistake might become an Accidental Mushroom Farmer. I want these titles to feel like jokes from the game, rather than simply calling a result good or bad. I will decide how to assign them after testing the game.</p>
+  <p>I imagine the certificate as an exaggerated farm award with space for the player's portrait, score, and title. It would be both a game result and a small illustration. A Play Again button would let the next person try. For now, I do not plan to save portraits or scores.</p>
+  <p>Version 2.0 is my current direction, not a list of features I can already promise to complete. In particular, a player-drawn mustache, decorations that follow the face, and a final portrait will all need practical tests.</p>
+  <figure>
+    <img src="media/2.jpg" width="800" alt="Hand-drawn Version 2 concept showing three stages: becoming the orchard owner, picking the right fruit, and receiving a portrait and award.">
+    <figcaption>My current Version 2.0 sketch: dress up, pick the right fruit, and receive an award.</figcaption>
+  </figure>
+
+  <h2>What I Need to Do Next</h2>
+  <p>I will begin by changing the hand controls in the original code and showing collected apples inside the basket. I also need to draw the hat, mustache, apples, and basket for Version 1.0, then check their size and position over the live camera image.</p>
+  <p>If those parts work well, I can design tomatoes, mushrooms, the mystery fruit, and the decorations for wrong catches. Version 2.0 will also need a timer, a score, a target for each round, and a way to move between the three stages. I will need to make sure the target fruit appears often enough. Otherwise, players might spend a round waiting for something they cannot catch.</p>
+  <p>My biggest questions are whether FaceMesh and HandPose can run smoothly together and whether a mustache drawn by a player can follow their moving face. I need to make small tests rather than assume these ideas will work. Once there is a playable version, I want to ask other people to try it and see whether the instructions are clear and the game feels too easy or too difficult. My three-stage sketch helps me plan the dress-up screen, harvest challenge, and certificate.</p>
+
+  <h2>References</h2>
+  <ul>
+    <li><a href="https://yuetong00096-stack.github.io/cc2026-yz13410/week10/Apple/index.html" target="_blank">My original Apple Picking sketch</a>: the starting point for this project.</li>
+    <li><a href="https://exhibitions.salvador-dali.org/en/dalismustache/" target="_blank">Dalí's Mustache, Dalí Foundation</a>: a reference for an exaggerated mustache.</li>
+    <li><a href="https://www.nortonsimon.org/art/detail/M.1975.06.P" target="_blank">Portrait of a Peasant, Vincent van Gogh</a>: a reference for the farmer's hat and portrait.</li>
+    <li><a href="https://docs.ml5js.org/#/reference/handpose" target="_blank">ml5.js HandPose reference</a>: the hand-tracking model used in my original sketch.</li>
+    <li><a href="https://docs.ml5js.org/#/reference/facemesh" target="_blank">ml5.js FaceMesh reference</a>: a starting point for testing the hat and mustache on a moving face.</li>
+  </ul>
+</body>
+</html>
